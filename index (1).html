@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@500;600;700&family=Cabinet+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- background part -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="app">
+    <!-- header -->
+    <div class="header-card">
+      <div class="header-top">
+        <div>
+          <span class="eyebrow">My Workspace</span>
+          <h1>Task Flow</h1>
+        </div>
+        <div class="live-dot" title="Auto-saved"></div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-num all-num" id="stat-total">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num done-num" id="stat-done">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num left-num" id="stat-left">0</span>
+          <span class="stat-label">Left</span>
+        </div>
+      </div>
+    </div>
+    <!-- bar -->
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <!-- INPUT CARD -->
+    <div class="glass-card">
+      <div class="input-group">
+        <input class="task-input" id="task-input" type="text" placeholder="What needs to be done?" maxlength="100" autocomplete="off">
+        <select class="priority-pick" id="priority-pick">
+          <option value="medium">⚡ Med</option>
+          <option value="high">🔴 High</option>
+          <option value="low">🟢 Low</option>
+        </select>
+        <button class="add-btn" id="add-btn">+ Add</button>
+      </div>
+      <div class="date-row">
+        <span class="date-label">📅 Due:</span>
+        <input class="date-input" id="due-date" type="date">
+      </div>
+    </div>
+    <!-- CARD -->
+    <div class="glass-card">
+      <div class="controls">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="done">Done</button>
+        </div>
+        <input class="search-box" id="search-box" type="text" placeholder="🔍 Search tasks…">
+        <button class="clear-done-btn" id="clear-done-btn">Clear Done</button>
+      </div>
+      <!-- TASK LIST -->
+      <div class="task-list-wrap" id="task-list"></div>
+      <!-- EMPTY STATE -->
+      <div class="empty-state" id="empty-state">
+        <span class="empty-emoji">◎</span>
+        <div class="empty-title">Nothing here</div>
+        <div class="empty-sub">Add a task above to get started</div>
+      </div>
+    </div>
+
+  </div>
+  <!-- notific -->
+  <div class="toast" id="toast">
+    <span class="toast-dot" id="toast-dot"></span>
+    <span id="toast-msg"></span>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
